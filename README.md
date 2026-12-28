@@ -16,6 +16,14 @@ Buat nilai yang berbeda untuk masing-masing dengan perintah ini:
 Mode debug mati secara bawaan. Untuk menyalakannya di komputer sendiri, tambahkan
 `FLASK_DEBUG=1`. Jangan dipakai di server, karena halaman galatnya menampilkan isi kode.
 
+## Database
+
+Buat database kosong, isi `DATABASE_URL`, lalu buat semua tabelnya dengan:
+
+    flask --app run db upgrade
+
+Perintah yang sama dipakai untuk memperbarui database yang sudah berisi.
+
 ## Admin pertama
 
 `/auth/register` hanya bisa dipakai admin. Buat admin pertama dari terminal:
