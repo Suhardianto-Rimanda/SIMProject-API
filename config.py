@@ -1,5 +1,6 @@
 import os
 from dotenv import load_dotenv
+from flask.helpers import get_debug_flag
 from datetime import timedelta  # <--- WAJIB DITAMBAHKAN
 
 # Load environment variables dari file .env
@@ -24,7 +25,8 @@ class Config:
 
 class DevelopmentConfig(Config):
     """Konfigurasi untuk saat kita coding (Development)"""
-    DEBUG = True
+    # Mati kecuali FLASK_DEBUG=1 di .env, karena halaman debug membocorkan isi kode
+    DEBUG = get_debug_flag()
     # Ambil link database dari .env
     SQLALCHEMY_DATABASE_URI = os.getenv('DATABASE_URL')
 

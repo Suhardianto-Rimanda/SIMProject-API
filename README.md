@@ -13,6 +13,9 @@ Buat nilai yang berbeda untuk masing-masing dengan perintah ini:
     JWT_SECRET_KEY=
     DATABASE_URL=
 
+Mode debug mati secara bawaan. Untuk menyalakannya di komputer sendiri, tambahkan
+`FLASK_DEBUG=1`. Jangan dipakai di server, karena halaman galatnya menampilkan isi kode.
+
 ## Admin pertama
 
 `/auth/register` hanya bisa dipakai admin. Buat admin pertama dari terminal:

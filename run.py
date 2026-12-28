@@ -17,4 +17,4 @@ except Exception as e:
 if __name__ == '__main__':
     print("4. Menyalakan Server di http://localhost:5000 ...")
     print("   (Tekan CTRL+C untuk berhenti)")
-    app.run(host='0.0.0.0', port=5000, debug=True)
+    app.run(host='0.0.0.0', port=5000, debug=app.debug)
