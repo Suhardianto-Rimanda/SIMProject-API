@@ -9,6 +9,11 @@ def create_app(config_name):
     app = Flask(__name__)
     app.config.from_object(config_by_name[config_name])
 
+    # Tanpa kunci rahasia, siapa pun bisa membuat token admin sendiri
+    for key in ('SECRET_KEY', 'JWT_SECRET_KEY'):
+        if not app.config[key]:
+            raise RuntimeError(f'{key} belum diisi di file .env (lihat README.md)')
+
     # 2. AKTIFKAN CORS DI SINI
     # Ini mengizinkan semua domain (*) mengakses API. Aman untuk development.
     CORS(app, resources={r"/*": {"origins": "*"}})

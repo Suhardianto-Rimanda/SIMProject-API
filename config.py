@@ -7,11 +7,11 @@ load_dotenv()
 
 class Config:
     """Base configuration yang dipakai di semua environment"""
-    # Kunci keamanan untuk session & enkripsi (Wajib ada)
-    SECRET_KEY = os.getenv('SECRET_KEY', 'kunci_cadangan_jika_env_gagal')
+    # Kunci keamanan untuk session & enkripsi (Wajib ada di .env, tanpa nilai cadangan)
+    SECRET_KEY = os.getenv('SECRET_KEY')
     
     # Kunci Rahasia JWT
-    JWT_SECRET_KEY = os.getenv('JWT_SECRET_KEY', 'kunci_jwt_rahasia_banget')
+    JWT_SECRET_KEY = os.getenv('JWT_SECRET_KEY')
     
     # --- PENGATURAN DURASI TOKEN ---
     # Access Token: Tiket utama (Saya set 1 Hari / 24 Jam agar aman seharian)

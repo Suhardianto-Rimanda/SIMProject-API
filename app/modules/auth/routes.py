@@ -1,6 +1,8 @@
+import click
 from flask import request, jsonify
 from app.extensions import db, jwt
 from app.models import User, TokenBlocklist
+from app.decorators import admin_required
 from werkzeug.security import generate_password_hash, check_password_hash
 from flask_jwt_extended import (
     create_access_token, 
@@ -23,12 +25,16 @@ def check_if_token_revoked(jwt_header, jwt_payload):
     return token is not None  # Jika True, akses ditolak (Token hangus)
 
 # =====================================================
-# ROUTE REGISTER
+# ROUTE REGISTER (Hanya admin, karena role ikut ditentukan di sini)
 # =====================================================
 @auth_bp.route('/register', methods=['POST'])
+@admin_required()
 def register():
     data = request.get_json()
-    
+
+    if data.get('role', 'kitchen') not in ['admin', 'cashier', 'kitchen']:
+        return jsonify({'message': 'Role tidak valid (pilih: admin, cashier, kitchen)'}), 400
+
     # Validasi Username Unik
     if User.query.filter_by(username=data['username']).first():
         return jsonify({'message': 'Username sudah ada'}), 409
@@ -42,6 +48,27 @@ def register():
     db.session.add(new_user)
     db.session.commit()
     return jsonify({'message': 'Registrasi berhasil'}), 201
+
+# =====================================================
+# PERINTAH TERMINAL: BUAT ADMIN PERTAMA
+# =====================================================
+# Dipakai sekali di awal: flask --app run auth create-admin
+@auth_bp.cli.command('create-admin')
+@click.option('--username', prompt=True)
+@click.password_option()
+def create_admin(username, password):
+    """Buat akun admin dari terminal server."""
+    if User.query.filter_by(username=username).first():
+        raise click.ClickException('Username sudah ada')
+
+    db.session.add(User(
+        full_name='Admin',
+        username=username,
+        password=generate_password_hash(password),
+        role='admin'
+    ))
+    db.session.commit()
+    click.echo(f'Admin {username} berhasil dibuat.')
 
 # =====================================================
 # ROUTE LOGIN (Updated: Tanpa Redirect URL)
